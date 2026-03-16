@@ -115,11 +115,11 @@ class _MyHomePageState extends State<MyHomePage>
                 (
                   onPressed: () 
                   {
-                    // Navigator.push
-                    // (
-                    //   context,
-                    //   MaterialPageRoute(builder: (context) => RecipesPage()),
-                    // );
+                    Navigator.push
+                    (
+                      context,
+                      MaterialPageRoute(builder: (context) => const RecipesPage()),
+                    );
                   },
 
                   child: Text('Continue'),
@@ -133,48 +133,144 @@ class _MyHomePageState extends State<MyHomePage>
   }
 }
 
-// class RecipesPage extends StatelessWidget
-// {
-//   @override
-//   Widget build(BuildContext context) 
-//   {
-//     return Scaffold
-//     (
-// appBar: AppBar
-//       (
-//         leading: IconButton
-//         (
-//           icon: Icon(Icons.arrow_back),
+class RecipesPage extends StatelessWidget
+{
+  const RecipesPage({super.key});
 
-//           onPressed: () 
-//           {
-//             Navigator.pop(context);
-//           },
-//         ),
+  @override
+  Widget build(BuildContext context) 
+  {
+    return Scaffold
+    (
+      appBar: AppBar
+      (
+        leading: IconButton
+        (
+          icon: Icon(Icons.arrow_back),
 
-//         backgroundColor: Colors.green.shade600,
-//         centerTitle: true,
-//         elevation: 4,
+          onPressed: () 
+          {
+            Navigator.pop(context);
+          },
+        ),
 
-//         title: TextButton
-//         (
-//           onPressed: () 
-//           {
-//             Navigator.pushReplacementNamed(context, '/home');
-//           },
+        backgroundColor: Colors.green.shade600,
+        centerTitle: true,
+        elevation: 4,
 
-//           child: Text
-//           (
-//             'PinoyHub',
-//             style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 20),
-//           ),
-//         ),
-//       ),
+        title: TextButton
+        (
+          onPressed: () 
+          {
+            Navigator.pushReplacementNamed(context, '/home');
+          },
 
-//       body: Center
-//       (
-//         child: Text('Recipe List will be displayed here.'),
-//       ),
-//     );
-//   }
-// }
+          child: Text
+          (
+            'PinoyHub',
+            style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 20),
+          ),
+        ),
+      ),
+
+      body: Center
+      (
+        child: Card
+        (
+          child: Padding
+          (
+            padding: EdgeInsets.all(24),
+
+            child: Column
+            (
+              mainAxisAlignment: MainAxisAlignment.start, 
+              crossAxisAlignment: CrossAxisAlignment.start,
+
+              children: 
+              [
+                Text
+                (
+                  'Recipes Page',
+                  style: TextStyle
+                  (
+                    fontSize: 24,
+                    fontWeight: FontWeight.bold,
+                    color: Theme.of(context).colorScheme.primary,
+                  ),
+                ),
+
+                SizedBox(height: 20),
+
+                Expanded
+                (
+                  child: ListView
+                  (
+                    padding: EdgeInsets.zero,
+                    children: 
+                    [
+                      Card
+                      (
+                        child: ListTile
+                        (                      
+                          title: Text('Ilocos Empanada'),
+                          subtitle: Text('A popular Filipino street food, originating from the northern Ilocos region.'),
+                          
+                          onTap: () 
+                          {
+                            // Show a snackbar when tapped
+                          },
+                        ),
+                      ),
+
+                      Card
+                      (
+                        child: ListTile
+                        (
+                          title: Text('Dubai Chewy Chocolate'),
+                          subtitle: Text('Korean inspired; chewy cocoa dessert with pistachio-kataifi filling.'),
+                          
+                          onTap: () 
+                          {
+                            // Show a snackbar when tapped
+                          },
+                        ),
+                      ),
+
+                      Card
+                      (
+                        child: ListTile
+                        (
+                          title: Text('Dried Pusit'),
+                          subtitle: Text('A savory Filipino dried squid, often served as a snack or appetizer.'),
+                          
+                          onTap: () 
+                          {
+                            // Show a snackbar when tapped
+                          },
+                        ),
+                      ),
+
+                      Card
+                      (
+                        child: ListTile
+                        (
+                          title: Text('Pater and Pastil'),
+                          subtitle: Text('A packed rice dish from Mindanao, but called differently by region.'),
+
+                          onTap: () 
+                          {
+                            // Show a snackbar when tapped
+                          },
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
